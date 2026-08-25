@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Voucher Magnet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="ui-container">
+    <div id="hud">
+      <div class="hud-box">
+        <span class="hud-label">SCORE</span>
+        <span id="score-text">0</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">TIME</span>
+        <span id="time-text">30s</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">COMBO</span>
+        <span id="combo-text">x1</span>
+      </div>
+    </div>
+    
+    <div id="fever-container">
+      <div id="fever-bar"></div>
+    </div>
+
+    <div id="screen-start" class="overlay-screen active">
+      <h1>VOUCHER<br>MAGNET</h1>
+      <p>Drag the magnetic vortex to suck in active vouchers and dodge expired codes!</p>
+      <button id="btn-start" class="btn">START GAME</button>
+    </div>
+
+    <div id="screen-gameover" class="overlay-screen">
+      <h2>TIME EXPIRED</h2>
+      <p>FINAL SCORE</p>
+      <p id="final-score">0</p>
+      <button id="btn-restart" class="btn">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/engine.js"></script>
+</body>
+</html>
