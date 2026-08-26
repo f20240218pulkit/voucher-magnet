@@ -1,26 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Voucher Magnet</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Magnet Rush</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <canvas id="canvas"></canvas>
+
+  <!-- HUD Header -->
   <div id="hud">
-    <div><span>SCORE</span><b id="score">0</b></div>
-    <div><span>TIME</span><b id="time">30s</b></div>
-    <div><span>COMBO</span><b id="combo">x1</b></div>
-  </div>
-  <div id="fever-wrap"><div id="fever-bar"></div></div>
-  git rm -r 
-  <div id="overlay" class="active">
-    <h1 id="title">VOUCHER<br>MAGNET</h1>
-    <p id="desc">Drag the magnetic vortex to catch active vouchers & dodge expired codes!</p>
-    <button id="btn">START GAME</button>
+    <div class="hud-card">
+      <span class="hud-tag">SCORE</span>
+      <b id="score">0</b>
+    </div>
+    <div class="hud-card">
+      <span class="hud-tag">TIME</span>
+      <b id="time">30s</b>
+    </div>
+    <div class="hud-card">
+      <span class="hud-tag">COMBO</span>
+      <b id="combo" class="combo-glow">x1</b>
+    </div>
   </div>
 
-  <canvas id="canvas"></canvas>
+  <!-- Fever Meter -->
+  <div id="fever-wrap">
+    <div id="fever-bar"></div>
+  </div>
+
+  <!-- Home / Game Over Overlay -->
+  <div id="overlay" class="active">
+    <div class="modal-card">
+      <span class="badge">★ ARCADE MODE ★</span>
+      <h1 id="title">MAGNET<br>RUSH</h1>
+      <p id="desc">Catch vouchers, chain multipliers, and dodge explosive bombs!</p>
+      <button id="btn" class="cta-btn"><span>START RACE</span></button>
+    </div>
+  </div>
+
   <script src="game.js"></script>
 </body>
 </html>
