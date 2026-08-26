@@ -1,36 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
   <title>Magnet Rush</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <canvas id="canvas"></canvas>
-
-  <!-- HUD Header -->
   <div id="hud">
-    <div class="hud-card">
-      <span class="hud-tag">SCORE</span>
-      <b id="score">0</b>
-    </div>
-    <div class="hud-card">
-      <span class="hud-tag">TIME</span>
-      <b id="time">30s</b>
-    </div>
-    <div class="hud-card">
-      <span class="hud-tag">COMBO</span>
-      <b id="combo" class="combo-glow">x1</b>
-    </div>
+    <div class="hud-card"><span class="hud-tag">SCORE</span><b id="score">0</b></div>
+    <div class="hud-card"><span class="hud-tag">TIME</span><b id="time">30s</b></div>
+    <div class="hud-card"><span class="hud-tag">COMBO</span><b id="combo" class="combo-glow">x1</b></div>
   </div>
-
-  <!-- Fever Meter -->
-  <div id="fever-wrap">
-    <div id="fever-bar"></div>
-  </div>
-
-  <!-- Home / Game Over Overlay -->
+  <div id="fever-wrap"><div id="fever-bar"></div></div>
   <div id="overlay" class="active">
     <div class="modal-card">
       <span class="badge">★ ARCADE MODE ★</span>
@@ -39,7 +21,6 @@
       <button id="btn" class="cta-btn"><span>START RACE</span></button>
     </div>
   </div>
-
   <script src="game.js"></script>
 </body>
 </html>

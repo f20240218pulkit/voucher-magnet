@@ -1,219 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Orbitron:ital,wght@0,800;1,800;1,900&family=Outfit:wght@500;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Orbitron:wght@800&family=Outfit:wght@500;800;900&display=swap');
 
-:root {
-  --bg-dark: #000000;
-  --yellow-main: #ffea00;
-  --red-racing: #ff0055;
-  --glass-bg: rgba(12, 12, 16, 0.65);
-  --font-main: 'Outfit', -apple-system, sans-serif;
-  --font-anime: 'Bangers', cursive;
-  --font-racing: 'Orbitron', sans-serif;
-}
+:root { --bg: #000; --yellow: #ffea00; --red: #ff0055; --font-main: 'Outfit', sans-serif; --font-anime: 'Bangers', cursive; --font-racing: 'Orbitron', sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; touch-action: none; font-family: var(--font-main); }
+body, html { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: #fff; display: flex; justify-content: center; align-items: center; }
+body { position: relative; max-width: 440px; border-left: 1px solid rgba(255,255,255,.1); border-right: 1px solid rgba(255,255,255,.1); }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  user-select: none;
-  touch-action: none;
-  font-family: var(--font-main);
-}
+#canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+#hud { position: absolute; top: 20px; inset-x: 0; display: flex; gap: 12px; padding: 0 16px; z-index: 2; pointer-events: none; }
+.hud-card { background: rgba(20,20,20,.85); border: 1px solid rgba(255,255,255,.2); border-radius: 0; padding: 8px 12px; backdrop-filter: blur(12px); text-align: center; flex: 1; }
+.hud-tag { display: block; font-size: 10px; font-weight: 800; color: #a1a1aa; letter-spacing: 1.5px; margin-bottom: 2px; }
+.hud-card b { font-size: 20px; font-weight: 800; color: #fff; }
+.combo-glow { color: var(--yellow) !important; }
 
-body, html {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: var(--bg-dark);
-  color: #fff;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
+#fever-wrap { position: absolute; top: 80px; left: 50%; transform: translateX(-50%); width: 55%; height: 6px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 0; z-index: 2; overflow: hidden; }
+#fever-bar { width: 0%; height: 100%; background: var(--yellow); transition: width .2s ease; }
 
-body {
-  position: relative;
-  max-width: 440px;
-  height: 100%;
-  background: #000000;
-  box-shadow: 0 0 60px rgba(255, 255, 255, 0.05);
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
-}
+#overlay { position: absolute; inset: 0; z-index: 3; background: rgba(0,0,0,.85); backdrop-filter: blur(20px); display: grid; place-content: center; padding: 24px; transition: opacity .3s ease; }
+#overlay:not(.active) { opacity: 0; pointer-events: none; }
+.modal-card { position: relative; background: rgba(12,12,16,.65); border-radius: 30px; padding: 40px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; border: 1px solid rgba(255,255,255,.18); box-shadow: inset 0 0 30px rgba(255,255,255,.05); backdrop-filter: blur(25px); }
 
-#canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-}
+.badge { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--yellow); background: rgba(255,234,0,.12); border: 1px solid rgba(255,234,0,.3); padding: 5px 14px; border-radius: 20px; margin-bottom: 20px; }
+#overlay h1 { font-family: var(--font-anime); font-size: 54px; letter-spacing: 2px; line-height: .9; color: #fff; text-transform: uppercase; transform: rotate(-2deg) skewX(-2deg); margin-bottom: 16px; text-shadow: 3px 3px 0px var(--red), 6px 6px 0px #000; -webkit-text-stroke: 1.5px #000; }
+#overlay p { color: #a1a1aa; max-width: 260px; margin-bottom: 32px; font-size: 13px; line-height: 1.5; }
 
-/* HUD Panel */
-#hud {
-  position: absolute;
-  top: 20px;
-  inset-x: 0;
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0 16px;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.hud-card {
-  background: rgba(20, 20, 20, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 0;
-  padding: 8px 12px;
-  backdrop-filter: blur(12px);
-  text-align: center;
-  flex: 1;
-}
-
-.hud-tag {
-  display: block;
-  font-size: 10px;
-  font-weight: 800;
-  color: #a1a1aa;
-  letter-spacing: 1.5px;
-  margin-bottom: 2px;
-}
-
-.hud-card b {
-  font-size: 20px;
-  font-weight: 800;
-  color: #ffffff;
-}
-
-.combo-glow {
-  color: var(--yellow-main) !important;
-  text-shadow: none;
-}
-
-/* Sharp Solid Fever Bar */
-#fever-wrap {
-  position: absolute;
-  top: 80px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 55%;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 0;
-  z-index: 2;
-  overflow: hidden;
-}
-
-#fever-bar {
-  width: 0%;
-  height: 100%;
-  background: var(--yellow-main);
-  box-shadow: none;
-  transition: width 0.2s ease;
-}
-
-/* Overlay Screen */
-#overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(20px);
-  display: grid;
-  place-content: center;
-  padding: 24px;
-  transition: opacity 0.3s ease;
-}
-
-#overlay:not(.active) {
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* Modal Card with Soft Blurred Boundary */
-.modal-card {
-  position: relative;
-  background: var(--glass-bg);
-  border-radius: 30px;
-  padding: 40px 28px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(25px);
-}
-
-/* Badge */
-.badge {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: var(--yellow-main);
-  background: rgba(255, 234, 0, 0.12);
-  border: 1px solid rgba(255, 234, 0, 0.3);
-  padding: 5px 14px;
-  border-radius: 20px;
-  margin-bottom: 20px;
-  text-transform: uppercase;
-}
-
-/* Anime Type Title */
-#overlay h1 {
-  font-family: var(--font-anime);
-  font-size: 54px;
-  letter-spacing: 2px;
-  line-height: 0.9;
-  color: #ffffff;
-  text-transform: uppercase;
-  transform: rotate(-2deg) skewX(-2deg);
-  margin-bottom: 16px;
-  text-shadow: 
-    3px 3px 0px var(--red-racing),
-    6px 6px 0px #000000;
-  -webkit-text-stroke: 1.5px #000000;
-}
-
-#overlay p {
-  color: #a1a1aa;
-  max-width: 260px;
-  margin-bottom: 32px;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-/* Simple Sharp Red Start Button */
-.cta-btn {
-  width: 100%;
-  background: #ff0000;
-  border: none;
-  border-radius: 0;
-  color: #ffffff;
-  padding: 16px 36px;
-  cursor: pointer;
-  transform: none;
-  box-shadow: none;
-  position: relative;
-  transition: opacity 0.15s ease;
-}
-
-.cta-btn span {
-  display: inline-block;
-  transform: none;
-  font-family: var(--font-racing);
-  font-weight: 800;
-  font-style: normal;
-  font-size: 18px;
-  letter-spacing: 2px;
-  color: #ffffff;
-}
-
-.cta-btn:active {
-  transform: none;
-  box-shadow: none;
-  opacity: 0.8;
-}
+.cta-btn { width: 100%; background: #f00; border: none; border-radius: 0; padding: 16px 36px; cursor: pointer; }
+.cta-btn span { font-family: var(--font-racing); font-weight: 800; font-size: 18px; letter-spacing: 2px; color: #fff; }
+.cta-btn:active { opacity: .8; }
