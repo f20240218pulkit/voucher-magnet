@@ -1,4 +1,4 @@
-Magnet Rush
+Magnet Rush : https://voucher-magnet.vercel.app/
 Magnet Rush is a fast-paced 2D arcade game built from scratch using plain JavaScript, CSS, and HTML5 Canvas. The goal is simple: drag your magnet across the screen to catch high-value discount vouchers, build up combo multipliers, and avoid explosive bombs before the timer runs out.
 
 Key Features
